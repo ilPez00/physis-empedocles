@@ -4,28 +4,10 @@ import time
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-def load_config():
-    d = os.path.dirname(__file__)
-    path = os.path.join(d, '..', 'config.toml')
-    try:
-        import tomllib
-        with open(path, 'rb') as f:
-            return tomllib.load(f)
-    except ImportError:
-        try:
-            import tomli
-            with open(path, 'rb') as f:
-                return tomli.load(f)
-        except ImportError:
-            import json
-            jpath = path.replace('.toml', '.json')
-            if os.path.exists(jpath):
-                with open(jpath) as f:
-                    return json.load(f)
-            return {}
+from physis_machine import load_config
 
 def main():
-    raw = load_config()
+    raw = load_config(__file__)
     from metrics import MetricsCollector
     from detect import Detector
     from report import ReportGenerator
