@@ -37,9 +37,8 @@ def main():
     detector = Detector(raw)
     reporter = ReportGenerator(raw)
 
-    from physis_client import PhysisClient
-    pc = raw.get('physis', {})
-    physis = PhysisClient(enabled=pc.get('enabled', False), url=pc.get('url'), prefix=pc.get('prefix', ''))
+    from physis_machine import PhysisClient
+    physis = PhysisClient.from_config(raw)
 
     cycles = raw.get('empedocles', {}).get('cycles', 5)
     interval = raw.get('empedocles', {}).get('poll_interval', 1)

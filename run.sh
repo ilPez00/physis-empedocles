@@ -8,5 +8,8 @@ if [ ! -d "$DIR/venv" ]; then
     "$DIR/venv/bin/pip" install --quiet numpy psutil
 fi
 
+# Shared physis runtime (editable, sibling repo on the dev drive).
+"$DIR/venv/bin/pip" install --quiet -e "$DIR/../physis-machine-template"
+
 export PYTHONPATH="$DIR/machine:$PYTHONPATH"
 "$DIR/venv/bin/python3" "$DIR/machine/main.py"
