@@ -37,6 +37,10 @@ def main():
     detector = Detector(raw)
     reporter = ReportGenerator(raw)
 
+    from physis_client import PhysisClient
+    pc = raw.get('physis', {})
+    physis = PhysisClient(enabled=pc.get('enabled', False), url=pc.get('url'), prefix=pc.get('prefix', ''))
+
     cycles = raw.get('empedocles', {}).get('cycles', 5)
     interval = raw.get('empedocles', {}).get('poll_interval', 1)
     all_anomalies = []
@@ -48,6 +52,8 @@ def main():
         if anomalies:
             for a in anomalies:
                 print(f"ANOMALY [{a.metric}]: {a.value:.1f} (baseline {a.baseline:.1f})")
+                # Brain: register the anomaly primitive into the shared graph.
+                physis.register(f"{a.metric}: anomaly {a.value:.1f} (baseline {a.baseline:.1f})")
             all_anomalies.extend(anomalies)
         else:
             cpu = metric.get('cpu_percent', 0)

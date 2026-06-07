@@ -31,3 +31,9 @@ memory_dir = "empedocles/machine/memory/"
 output_dir = "empedocles/machine/output/"
 observations_dir = "empedocles/machine/observations/"
 log_file = "empedocles/machine/memory/log.jsonl"
+
+# Shared physis brain (fail-soft; PHYSIS_API_URL overrides url).
+[physis]
+enabled = true
+url = "http://127.0.0.1:19876"
+prefix = "empedocles"
