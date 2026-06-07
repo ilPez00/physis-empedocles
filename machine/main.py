@@ -70,5 +70,9 @@ def main():
     reporter.export(out)
     print(f"Exported to {out}")
 
+    # Brain: recall related forms across ALL machines.
+    for ech in physis.recall("anomaly imbalance", max_results=3):
+        print(f"  physis echo {ech.get('score', 0):.2f}: {ech.get('label', '')}")
+
 if __name__ == '__main__':
     main()
