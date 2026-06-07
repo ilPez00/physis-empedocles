@@ -1,0 +1,33 @@
+[perception]
+mode = "simulation"
+mqtt_broker = "localhost"
+mqtt_port = 1883
+modbus_host = "192.168.1.100"
+modbus_port = 502
+moonraker_url = "http://localhost:7125"
+serial_port = "/dev/ttyUSB0"
+serial_baud = 115200
+poll_interval_secs = 1.0
+
+[recognition]
+earth_elements = ["vibration_x", "vibration_y", "vibration_z", "torque", "position", "rpm"]
+air_elements = ["air_pressure", "air_flow", "vacuum"]
+fire_elements = ["temperature", "heat_flux", "flame_signal"]
+water_elements = ["fluid_pressure", "fluid_flow", "coolant_level", "humidity"]
+warning_threshold = 0.7
+critical_threshold = 0.9
+
+[composition]
+max_causal_distance = 3
+anomaly_propagation_window = 10
+
+[elaboration]
+max_generation = 5
+contemplate_secs = 30
+prediction_horizon = 10
+
+[memory]
+memory_dir = "empedocles/machine/memory/"
+output_dir = "empedocles/machine/output/"
+observations_dir = "empedocles/machine/observations/"
+log_file = "empedocles/machine/memory/log.jsonl"

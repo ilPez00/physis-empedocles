@@ -1,0 +1,35 @@
+[
+  {
+    "anomalies": [
+      [
+        "cpu_percent",
+        38.5,
+        -3.950000000000003
+      ]
+    ],
+    "metrics_summary": {
+      "cpu_percent": {
+        "min": 38.5,
+        "max": 45.2,
+        "avg": 41.96,
+        "current": 40.0
+      },
+      "memory_percent": {
+        "min": 27.3,
+        "max": 27.4,
+        "avg": 27.380000000000003,
+        "current": 27.3
+      },
+      "disk_percent": {
+        "min": 75.6,
+        "max": 75.6,
+        "avg": 75.6,
+        "current": 75.6
+      }
+    },
+    "period": [
+      1780743285.9089327,
+      1780743291.8494067
+    ]
+  }
+]
